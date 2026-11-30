@@ -1,10 +1,9 @@
-const buttonClassName =
-  "talk-button inline-flex items-center gap-3 rounded-[50px] bg-[#F0C000] px-10 py-[18px] text-[17px] font-bold tracking-[-0.2px] text-[#141414] no-underline shadow-[0_4px_24px_rgba(240,192,0,0.3)]";
+import { goldButtonClassName } from "@/components/gold-button";
 
 export function TalkToSpencer() {
   return (
     <a
-      className={buttonClassName}
+      className={goldButtonClassName}
       href="https://wa.me/19014872991"
       target="_blank"
       rel="noopener noreferrer"

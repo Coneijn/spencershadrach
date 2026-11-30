@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import { goldButtonClassName } from "@/components/gold-button";
 
 const WIDGET_ID = "VAcgZ9C76unizhcgLI22_1796064363668";
 const WIDGET_SRC =
@@ -40,7 +41,7 @@ export function BookingCalendar() {
     <div className="flex w-full flex-col items-center">
       <button
         type="button"
-        className="book-button inline-flex max-w-full items-center justify-center rounded-[50px] border-2 border-[#F0C000] bg-transparent px-8 py-4 text-[17px] font-bold tracking-[-0.2px] text-[#F0C000] sm:px-10"
+        className={goldButtonClassName}
         aria-expanded={open}
         aria-controls="booking-calendar"
         onClick={() => {
