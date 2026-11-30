@@ -28,3 +28,27 @@ body {
 .talk-button:active {
   transform: translateY(0);
 }
+
+.book-button {
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.book-button:hover {
+  transform: translateY(-2px);
+  background-color: #f0c000;
+  color: #141414;
+  box-shadow: 0 8px 32px rgba(240, 192, 0, 0.28);
+}
+
+.book-button:active {
+  transform: translateY(0);
+}
+
+.book-button:focus-visible {
+  outline: 2px solid #f0c000;
+  outline-offset: 4px;
+}
