@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/*
+  The live page uses the system UI font and the browser default line-height.
+  Tailwind's preflight sets a 1.5 line-height, which would stretch the name
+  and the button compared with the original.
+*/
+html,
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: normal;
+}
+
+/*
+  Plain :hover / :active, matching the live stylesheet. Tailwind's hover
+  variant is wrapped in @media (hover: hover), which skips these rules in
+  browsers that report no hover capability.
+*/
+.talk-button {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.talk-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(240, 192, 0, 0.4);
+}
+
+.talk-button:active {
+  transform: translateY(0);
+}
