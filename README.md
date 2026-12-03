@@ -2,7 +2,7 @@
 
 Recreation of the live site at [spencershadrach.com](https://spencershadrach.com/).
 
-The public site is a single page: a portrait, the name Spencer Shadrach, a WhatsApp link labeled “Talk to Spencer,” and a booking calendar.
+The public site is a single page: a portrait, the name Spencer Shadrach, and a booking calendar.
 
 ## Run locally
 
