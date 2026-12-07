@@ -2,7 +2,7 @@
 
 Homepage for [spencershadrach.com](https://spencershadrach.com/).
 
-Desktop is two columns (portrait and name on the left, action cards on the right). Mobile is one column. Book a Call, Spend a Day, and Fund your Real Estate Deal leave the site. Queries opens a GoHighLevel form.
+Desktop is two columns (portrait and name on the left, action cards on the right). Mobile is one column. Book a Call and Spend a Day open their GoHighLevel calendars in a modal (the cards stay normal links if JavaScript is off). Fund your Real Estate Deal leaves the site. Queries opens a GoHighLevel form.
 
 ## Run locally
 

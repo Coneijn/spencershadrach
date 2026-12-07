@@ -1,10 +1,14 @@
+import { BookingDialog, BookingLink } from "@/components/booking-dialog";
 import { QueriesButton, QueriesDialog } from "@/components/queries-dialog";
 import { SocialLinks } from "@/components/social-links";
+import {
+  GHL_BOOK_A_CALL_ID,
+  GHL_SPEND_A_DAY_ID,
+  ghlBookingSrc,
+} from "@/lib/ghl";
 
-const BOOK_A_CALL =
-  "https://api.leadconnectorhq.com/widget/booking/VAcgZ9C76unizhcgLI22";
-const SPEND_A_DAY =
-  "https://api.leadconnectorhq.com/widget/booking/j1isCpn0fcyiKml7RrtM";
+const BOOK_A_CALL = ghlBookingSrc(GHL_BOOK_A_CALL_ID);
+const SPEND_A_DAY = ghlBookingSrc(GHL_SPEND_A_DAY_ID);
 const FUND_A_DEAL = "https://paymyloan.ai";
 
 function ArrowIcon() {
@@ -49,11 +53,10 @@ export default function Home() {
         </div>
         <div className="wrap">
           <main id="work">
-            <a
+            <BookingLink
               className="card book"
               href={BOOK_A_CALL}
-              target="_blank"
-              rel="noopener noreferrer"
+              dialogId="book-a-call"
             >
               <span className="ic" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -65,12 +68,11 @@ export default function Home() {
                 <span className="s">Pick a time on my calendar.</span>
               </span>
               <ArrowIcon />
-            </a>
-            <a
+            </BookingLink>
+            <BookingLink
               className="card day"
               href={SPEND_A_DAY}
-              target="_blank"
-              rel="noopener noreferrer"
+              dialogId="spend-a-day"
             >
               <span className="ic" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -84,7 +86,7 @@ export default function Home() {
                 <span className="s">A full day by my side in Memphis.</span>
               </span>
               <ArrowIcon />
-            </a>
+            </BookingLink>
             <a
               className="card fund"
               href={FUND_A_DEAL}
@@ -131,6 +133,18 @@ export default function Home() {
         </div>
       </div>
       <QueriesDialog />
+      <BookingDialog
+        id="book-a-call"
+        title="Book a Call"
+        subtitle="Pick a time on my calendar."
+        calendarId={GHL_BOOK_A_CALL_ID}
+      />
+      <BookingDialog
+        id="spend-a-day"
+        title="Spend a Day"
+        subtitle="A full day by my side in Memphis."
+        calendarId={GHL_SPEND_A_DAY_ID}
+      />
     </>
   );
 }
