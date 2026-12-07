@@ -1,8 +1,8 @@
 # Spencer Shadrach
 
-Recreation of the live site at [spencershadrach.com](https://spencershadrach.com/).
+Homepage for [spencershadrach.com](https://spencershadrach.com/).
 
-The public site is a single page: a portrait, the name Spencer Shadrach, and a booking calendar.
+Desktop is two columns (portrait and name on the left, action cards on the right). Mobile is one column. Book a Call, Spend a Day, and Fund your Real Estate Deal leave the site. Queries opens a GoHighLevel form.
 
 ## Run locally
 
@@ -16,6 +16,10 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Static export
 
 `npm run build` writes a static site to `out/`, with `index.html` at the root. Copy the contents of `out/` into the Apache document root (`/var/www/html`). Paths are root-relative, so they work when the site is served from the domain root.
+
+## Queries form
+
+The modal embeds `https://api.leadconnectorhq.com/widget/form/<id>`. Change the id in `lib/ghl.ts` (`GHL_QUERIES_FORM_ID`). The embed script is `https://api.leadconnectorhq.com/js/form_embed.js`.
 
 ## Scripts
 

@@ -1,33 +1,57 @@
 import type { Metadata } from "next";
+import { Bebas_Neue, Inter } from "next/font/google";
 import "./globals.css";
 
 const siteUrl = "https://spencershadrach.com";
+const description =
+  "Spencer Shadrach — founder, tech, investor, and real estate in Memphis, TN.";
+
+const sans = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--font-sans",
+});
+
+const cond = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  adjustFontFallback: false,
+  variable: "--font-cond",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Spencer Shadrach",
-  description: "Spencer Shadrach — Memphis Real Estate Investor",
+  description,
   openGraph: {
     title: "Spencer Shadrach",
-    description: "Memphis real estate investor. 10+ years. 400+ homes.",
+    description,
     url: siteUrl,
+    siteName: "Spencer Shadrach",
+    type: "website",
     images: [
       {
         url: "/og-image.png",
-        width: 500,
-        height: 500,
-        alt: "Spencer Buys Houses",
+        width: 1200,
+        height: 630,
+        alt: "Spencer Shadrach — founder, tech, investor, and real estate in Memphis",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Spencer Shadrach",
+    description,
+    images: ["/og-image.png"],
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="bg-[#141414]">
-      <body className="flex min-h-screen flex-col items-center bg-[#141414] px-5 py-10 text-white sm:py-16">
-        {children}
-      </body>
+    <html lang="en" className={`${sans.variable} ${cond.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
