@@ -633,3 +633,32 @@ dialog h2 {
     min-height: 420px;
   }
 }
+
+dialog.cal {
+  width: min(880px, calc(100vw - 32px));
+  height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 32px);
+}
+
+dialog.cal .qembed,
+dialog.cal .qembed iframe {
+  background: #111;
+}
+
+dialog.cal .qembed iframe {
+  height: 100%;
+  min-height: 720px;
+}
+
+@media (max-width: 640px) {
+  dialog.cal {
+    width: calc(100vw - 12px);
+    height: calc(100dvh - 12px);
+    max-height: calc(100dvh - 12px);
+    padding: 14px 10px 10px;
+  }
+
+  dialog.cal .qembed iframe {
+    min-height: calc(100dvh - 120px);
+  }
+}
